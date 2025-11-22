@@ -1,0 +1,95 @@
+{
+  "prog": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "question": "Which city has the most customers?",
+        "sql_query": "SELECT City FROM vw_customers GROUP BY City ORDER BY COUNT(*) DESC LIMIT 1",
+        "sql_result": "[{'City': 'London'}]",
+        "context": "",
+        "format_hint": "str",
+        "final_answer": "London",
+        "explanation": "The SQL query grouped customers by city, counted them per city using COUNT(*), ordered in descending order to find which has the most. The limit of 1 ensures only the top result is returned.",
+        "citations": "vw_customers"
+      },
+      {
+        "augmented": true,
+        "question": "Revenue during 'Winter Classics 1997'.",
+        "sql_query": "SELECT SUM(UnitPrice*Quantity*(1-Discount)) FROM ... WHERE OrderDate BETWEEN '1997-12-01' AND '1997-12-31'",
+        "sql_result": "[{'Total': 12000.00}]",
+        "context": "[Source ID: marketing_calendar.md::chunk1]\nWinter Classics 1997: 1997-12-01 to 1997-12-31.",
+        "format_hint": "float",
+        "final_answer": "12000.00",
+        "explanation": "The SQL query calculates total revenue by summing up all sales (UnitPrice * Quantity) after applying discounts for orders made during the 'Winter Classics' period of 1997, specifically from December 1st to December 31st. The result represents this aggregated value in dollars.",
+        "citations": "vw_orders (assumed table with OrderDate and other fields like UnitPrice), marketing_calendar.md::chunk1"
+      },
+      {
+        "question": "Who is the employee with ID 5?",
+        "context": "",
+        "sql_query": "SELECT FirstName, LastName FROM vw_employees WHERE EmployeeID = 5",
+        "sql_result": "[{'FirstName': 'Steven', 'LastName': 'Buchanan'}]",
+        "format_hint": "{first:str, last:str}",
+        "final_answer": "{\"first\": \"Steven\", \"last\": \"Buchanan\"}",
+        "explanation": "Retrieved the first and last name for EmployeeID 5.",
+        "citations": "vw_employees"
+      },
+      {
+        "question": "What is the total freight cost for all orders?",
+        "context": "",
+        "sql_query": "SELECT SUM(Freight) as TotalFreight FROM vw_orders",
+        "sql_result": "[{'TotalFreight': 64942.69}]",
+        "format_hint": "float",
+        "final_answer": "64942.69",
+        "explanation": "Aggregated the Freight column from the orders table.",
+        "citations": "vw_orders"
+      }
+    ],
+    "signature": {
+      "instructions": "Answer the question based on the SQL results and context provided.",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "${question}"
+        },
+        {
+          "prefix": "Sql Query:",
+          "description": "${sql_query}"
+        },
+        {
+          "prefix": "Sql Result:",
+          "description": "${sql_result}"
+        },
+        {
+          "prefix": "Context:",
+          "description": "${context}"
+        },
+        {
+          "prefix": "Format Hint:",
+          "description": "${format_hint}"
+        },
+        {
+          "prefix": "Final Answer:",
+          "description": "The final answer value matching the requested format."
+        },
+        {
+          "prefix": "Explanation:",
+          "description": "A brief explanation of the answer."
+        },
+        {
+          "prefix": "Citations:",
+          "description": "A comma-separated list of sources used."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.0.4",
+      "cloudpickle": "3.1"
+    }
+  }
+}

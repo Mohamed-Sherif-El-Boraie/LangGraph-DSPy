@@ -1,0 +1,28 @@
+{
+  "prog": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Classify the user question into one of three categories: \n- 'rag': General policy, text-based questions.\n- 'sql': Specific numbers, top-N lists, revenue, global aggregations without specific named events.\n- 'hybrid': Questions involving named events (e.g., 'Summer 1997'), complex KPIs requiring definitions, or specific context from docs applied to data.",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "${question}"
+        },
+        {
+          "prefix": "Classification:",
+          "description": "One of: rag, sql, hybrid"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.0.4",
+      "cloudpickle": "3.1"
+    }
+  }
+}

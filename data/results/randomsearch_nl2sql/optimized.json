@@ -1,0 +1,70 @@
+{
+  "prog.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "question": "Show the supplier name for the product 'Chai'.",
+        "db_schema": "Table: vw_orders\nColumns: OrderID (INTEGER), CustomerID (TEXT), EmployeeID (INTEGER), OrderDate (DATETIME), RequiredDate (DATETIME), ShippedDate (DATETIME), ShipVia (INTEGER), Freight (NUMERIC), ShipName (TEXT), ShipAddress (TEXT), ShipCity (TEXT), ShipRegion (TEXT), ShipPostalCode (TEXT), ShipCountry (TEXT)\n\nTable: vw_order_items\nColumns: OrderID (INTEGER), ProductID (INTEGER), UnitPrice (NUMERIC), Quantity (INTEGER), Discount (REAL)\n\nTable: vw_products\nColumns: ProductID (INTEGER), ProductName (TEXT), SupplierID (INTEGER), CategoryID (INTEGER), QuantityPerUnit (TEXT), UnitPrice (NUMERIC), UnitsInStock (INTEGER), UnitsOnOrder (INTEGER), ReorderLevel (INTEGER), Discontinued (TEXT)\n\nTable: vw_customers\nColumns: CustomerID (TEXT), CompanyName (TEXT), ContactName (TEXT), ContactTitle (TEXT), Address (TEXT), City (TEXT), Region (TEXT), PostalCode (TEXT), Country (TEXT), Phone (TEXT), Fax (TEXT)\n\nTable: vw_categories\nColumns: CategoryID (INTEGER), CategoryName (TEXT), Description (TEXT), Picture (BLOB)\n\nTable: vw_suppliers\nColumns: SupplierID (INTEGER), CompanyName (TEXT), ContactName (TEXT), ContactTitle (TEXT), Address (TEXT), City (TEXT), Region (TEXT), PostalCode (TEXT), Country (TEXT), Phone (TEXT), Fax (TEXT), HomePage (TEXT)\n\nTable: vw_employees\nColumns: EmployeeID (INTEGER), LastName (TEXT), FirstName (TEXT), Title (TEXT), TitleOfCourtesy (TEXT), BirthDate (DATE), HireDate (DATE), Address (TEXT), City (TEXT), Region (TEXT), PostalCode (TEXT), Country (TEXT), HomePhone (TEXT), Extension (TEXT), Photo (BLOB), Notes (TEXT), ReportsTo (INTEGER), PhotoPath (TEXT)",
+        "plan": "Join vw_products and vw_suppliers. Filter by ProductName = 'Chai'.",
+        "previous_error": "",
+        "reasoning": "To retrieve the supplier name for the product 'Chai', we need to join the vw_products table with the vw_suppliers table. We will filter our results by matching ProductName = 'Chai' in both tables, ensuring that only rows corresponding to this specific product are included in our result set.",
+        "sql_query": "SELECT s.CompanyName \nFROM vw_products p \nJOIN vw_suppliers s ON p.SupplierID = s.SupplierID \nWHERE p.ProductName = 'Chai';"
+      },
+      {
+        "augmented": true,
+        "question": "Total Gross Margin for Employee 'Andrew Fuller'.",
+        "db_schema": "Table: vw_orders\nColumns: OrderID (INTEGER), CustomerID (TEXT), EmployeeID (INTEGER), OrderDate (DATETIME), RequiredDate (DATETIME), ShippedDate (DATETIME), ShipVia (INTEGER), Freight (NUMERIC), ShipName (TEXT), ShipAddress (TEXT), ShipCity (TEXT), ShipRegion (TEXT), ShipPostalCode (TEXT), ShipCountry (TEXT)\n\nTable: vw_order_items\nColumns: OrderID (INTEGER), ProductID (INTEGER), UnitPrice (NUMERIC), Quantity (INTEGER), Discount (REAL)\n\nTable: vw_products\nColumns: ProductID (INTEGER), ProductName (TEXT), SupplierID (INTEGER), CategoryID (INTEGER), QuantityPerUnit (TEXT), UnitPrice (NUMERIC), UnitsInStock (INTEGER), UnitsOnOrder (INTEGER), ReorderLevel (INTEGER), Discontinued (TEXT)\n\nTable: vw_customers\nColumns: CustomerID (TEXT), CompanyName (TEXT), ContactName (TEXT), ContactTitle (TEXT), Address (TEXT), City (TEXT), Region (TEXT), PostalCode (TEXT), Country (TEXT), Phone (TEXT), Fax (TEXT)\n\nTable: vw_categories\nColumns: CategoryID (INTEGER), CategoryName (TEXT), Description (TEXT), Picture (BLOB)\n\nTable: vw_suppliers\nColumns: SupplierID (INTEGER), CompanyName (TEXT), ContactName (TEXT), ContactTitle (TEXT), Address (TEXT), City (TEXT), Region (TEXT), PostalCode (TEXT), Country (TEXT), Phone (TEXT), Fax (TEXT), HomePage (TEXT)\n\nTable: vw_employees\nColumns: EmployeeID (INTEGER), LastName (TEXT), FirstName (TEXT), Title (TEXT), TitleOfCourtesy (TEXT), BirthDate (DATE), HireDate (DATE), Address (TEXT), City (TEXT), Region (TEXT), PostalCode (TEXT), Country (TEXT), HomePhone (TEXT), Extension (TEXT), Photo (BLOB), Notes (TEXT), ReportsTo (INTEGER), PhotoPath (TEXT)",
+        "plan": "KPI: Gross Margin. Join Employees/Orders/Items. Filter Name. Sum Margin.",
+        "previous_error": "",
+        "reasoning": "To calculate the total Gross Margin for Employee 'Andrew Fuller', we need to join the vw_orders, vw_order_items, and potentially other tables if necessary (such as suppliers) to compute revenue. Revenue is calculated by multiplying UnitPrice with Quantity after applying Discount in each order item (`UnitPrice * Quantity * (1 - Discount)`). We then sum these values for all orders associated with Andrew Fuller, and since CostOfGoods isn't available we use a placeholder value of 0.7 times the UnitPrice as per instructions to calculate Gross Margin.",
+        "sql_query": "SELECT SUM((oi.UnitPrice * oi.Quantity * (1 - IFNULL(oi.Discount, 0))) / 0.7) AS TotalGrossMargin\nFROM vw_orders o JOIN vw_order_items oi ON o.OrderID = oi.OrderID\nJOIN vw_employees e ON o.EmployeeID = e.EmployeeID\nWHERE e.FirstName = 'Andrew' AND e.LastName = 'Fuller';"
+      },
+      {
+        "question": "What are the contact names for suppliers in Germany?",
+        "db_schema": "Table: vw_orders\nColumns: OrderID (INTEGER), CustomerID (TEXT), EmployeeID (INTEGER), OrderDate (DATETIME), RequiredDate (DATETIME), ShippedDate (DATETIME), ShipVia (INTEGER), Freight (NUMERIC), ShipName (TEXT), ShipAddress (TEXT), ShipCity (TEXT), ShipRegion (TEXT), ShipPostalCode (TEXT), ShipCountry (TEXT)\n\nTable: vw_order_items\nColumns: OrderID (INTEGER), ProductID (INTEGER), UnitPrice (NUMERIC), Quantity (INTEGER), Discount (REAL)\n\nTable: vw_products\nColumns: ProductID (INTEGER), ProductName (TEXT), SupplierID (INTEGER), CategoryID (INTEGER), QuantityPerUnit (TEXT), UnitPrice (NUMERIC), UnitsInStock (INTEGER), UnitsOnOrder (INTEGER), ReorderLevel (INTEGER), Discontinued (TEXT)\n\nTable: vw_customers\nColumns: CustomerID (TEXT), CompanyName (TEXT), ContactName (TEXT), ContactTitle (TEXT), Address (TEXT), City (TEXT), Region (TEXT), PostalCode (TEXT), Country (TEXT), Phone (TEXT), Fax (TEXT)\n\nTable: vw_categories\nColumns: CategoryID (INTEGER), CategoryName (TEXT), Description (TEXT), Picture (BLOB)\n\nTable: vw_suppliers\nColumns: SupplierID (INTEGER), CompanyName (TEXT), ContactName (TEXT), ContactTitle (TEXT), Address (TEXT), City (TEXT), Region (TEXT), PostalCode (TEXT), Country (TEXT), Phone (TEXT), Fax (TEXT), HomePage (TEXT)\n\nTable: vw_employees\nColumns: EmployeeID (INTEGER), LastName (TEXT), FirstName (TEXT), Title (TEXT), TitleOfCourtesy (TEXT), BirthDate (DATE), HireDate (DATE), Address (TEXT), City (TEXT), Region (TEXT), PostalCode (TEXT), Country (TEXT), HomePhone (TEXT), Extension (TEXT), Photo (BLOB), Notes (TEXT), ReportsTo (INTEGER), PhotoPath (TEXT)",
+        "plan": "Filter vw_suppliers by Country = 'Germany'.",
+        "previous_error": "",
+        "sql_query": "SELECT ContactName, CompanyName FROM vw_suppliers WHERE Country = 'Germany'"
+      }
+    ],
+    "signature": {
+      "instructions": "Generate a SQLite query. \nRules:\n1. Use tables: orders, order_items, products, customers.\n2. 'order_items' contains Quantity, UnitPrice, Discount.\n3. Revenue = SUM(UnitPrice * Quantity * (1 - Discount)).\n4. CostOfGoods is not in DB. Use 0.7 * UnitPrice if Gross Margin is requested.\n5. Use the provided PLAN for date ranges and filters.",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "${question}"
+        },
+        {
+          "prefix": "Db Schema:",
+          "description": "${db_schema}"
+        },
+        {
+          "prefix": "Plan:",
+          "description": "${plan}"
+        },
+        {
+          "prefix": "Previous Error:",
+          "description": "Error from previous run, if any"
+        },
+        {
+          "prefix": "Reasoning: Let's think step by step in order to",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Sql Query:",
+          "description": "Executable SQL query."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.0.4",
+      "cloudpickle": "3.1"
+    }
+  }
+}

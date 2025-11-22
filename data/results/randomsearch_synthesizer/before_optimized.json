@@ -1,0 +1,52 @@
+{
+  "prog": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Answer the question based on the SQL results and context provided.",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "${question}"
+        },
+        {
+          "prefix": "Sql Query:",
+          "description": "${sql_query}"
+        },
+        {
+          "prefix": "Sql Result:",
+          "description": "${sql_result}"
+        },
+        {
+          "prefix": "Context:",
+          "description": "${context}"
+        },
+        {
+          "prefix": "Format Hint:",
+          "description": "${format_hint}"
+        },
+        {
+          "prefix": "Final Answer:",
+          "description": "The final answer value matching the requested format."
+        },
+        {
+          "prefix": "Explanation:",
+          "description": "A brief explanation of the answer."
+        },
+        {
+          "prefix": "Citations:",
+          "description": "A comma-separated list of sources used."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.0.4",
+      "cloudpickle": "3.1"
+    }
+  }
+}

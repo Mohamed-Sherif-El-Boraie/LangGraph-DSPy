@@ -1,0 +1,44 @@
+{
+  "prog.predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Generate a SQLite query. \nRules:\n1. Use tables: orders, order_items, products, customers.\n2. 'order_items' contains Quantity, UnitPrice, Discount.\n3. Revenue = SUM(UnitPrice * Quantity * (1 - Discount)).\n4. CostOfGoods is not in DB. Use 0.7 * UnitPrice if Gross Margin is requested.\n5. Use the provided PLAN for date ranges and filters.",
+      "fields": [
+        {
+          "prefix": "Question:",
+          "description": "${question}"
+        },
+        {
+          "prefix": "Db Schema:",
+          "description": "${db_schema}"
+        },
+        {
+          "prefix": "Plan:",
+          "description": "${plan}"
+        },
+        {
+          "prefix": "Previous Error:",
+          "description": "Error from previous run, if any"
+        },
+        {
+          "prefix": "Reasoning: Let's think step by step in order to",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Sql Query:",
+          "description": "Executable SQL query."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.0.4",
+      "cloudpickle": "3.1"
+    }
+  }
+}
